@@ -1,0 +1,7 @@
+{
+  "name": "smart-bmi-tracker",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
