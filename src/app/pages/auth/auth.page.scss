@@ -1,0 +1,378 @@
+ion-content {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --padding-bottom: 40px; /* Add padding to ion-content itself */
+}
+
+.auth-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding-bottom: 60px; /* Increased bottom padding */
+}
+
+/* Header Section */
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  
+  .back-btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    --color: white;
+    --background-hover: rgba(255, 255, 255, 0.1);
+  }
+  
+  .logo-section {
+    margin-top: 20px;
+    
+    .logo-circle {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      
+      .logo-icon {
+        font-size: 40px;
+        color: white;
+      }
+    }
+    
+    h1 {
+      color: white;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    p {
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Segment Control */
+.auth-segment {
+  --background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  ion-segment-button {
+    --background: transparent;
+    --background-checked: rgba(255, 255, 255, 0.25);
+    --color: rgba(255, 255, 255, 0.8);
+    --color-checked: white;
+    --indicator-color: transparent;
+    border-radius: 8px;
+    min-height: 44px;
+    
+    ion-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* Form Styles */
+.auth-form {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  margin-bottom: 40px;
+  
+  .form-list {
+    background: transparent;
+    padding: 0;
+  }
+  
+  .form-item {
+    --background: transparent;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    
+    &:focus-within {
+      border-color: #667eea;
+      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+    }
+    
+    &.invalid {
+      border-color: #764ba2;
+      box-shadow: 0 0 0 2px rgba(118, 75, 162, 0.2);
+    }
+    
+    .input-icon {
+      color: #666;
+      margin-right: 12px;
+      font-size: 1.2rem;
+    }
+    
+    .custom-input {
+      --padding-start: 0;
+      --padding-top: 16px;
+      --padding-bottom: 16px;
+      font-size: 1rem;
+      
+      &::placeholder {
+        color: #999;
+      }
+    }
+  }
+  
+  .validation-error {
+    display: flex;
+    align-items: center;
+    color: #764ba2;
+    font-size: 0.85rem;
+    margin: -15px 0 15px 12px;
+    
+    ion-icon {
+      margin-right: 6px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* Row Inputs for Side-by-side Fields */
+.row-inputs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  
+  .half-width {
+    flex: 1;
+    
+    .form-item {
+      margin-bottom: 0;
+    }
+    
+    .validation-error {
+      margin-top: 5px;
+    }
+  }
+}
+
+/* Submit Button */
+.submit-btn {
+  --background: linear-gradient(to right, #667eea, #764ba2);
+  --background-hover: linear-gradient(to right, #5a6fd8, #6a4190);
+  --background-activated: linear-gradient(to right, #4e5fc4, #5d377e);
+  --border-radius: 12px;
+  --box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  height: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 25px 0 15px;
+  transition: all 0.3s ease;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+/* Terms Section */
+.terms-section {
+  margin: 20px 0 10px;
+  
+  .terms-item {
+    --background: transparent;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    align-items: flex-start;
+    
+    &.invalid {
+      ion-checkbox {
+        --border-color: #764ba2;
+      }
+    }
+    
+    ion-checkbox {
+      --size: 20px;
+      --border-radius: 4px;
+      --border-color: #ccc;
+      --background-checked: #667eea;
+      --border-color-checked: #667eea;
+      margin-right: 12px;
+      margin-top: 2px;
+    }
+    
+    .terms-label {
+      font-size: 0.9rem;
+      color: #070707;
+      line-height: 1.4;
+      white-space: normal;
+      
+      .terms-link {
+        color: #2f6bdb;
+        text-decoration: none;
+        font-weight: 600;
+        
+        &:active {
+          color: #667eea;
+        }
+      }
+    }
+  }
+}
+
+/* Footer Links */
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  
+  .forgot-link {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    
+    ion-icon {
+      margin-right: 6px;
+      font-size: 1rem;
+    }
+    
+    &:active {
+      color: #2f6bdb;
+    }
+  }
+}
+
+.login-redirect {
+  text-align: center;
+  margin-top: 20px;
+  padding-bottom: 10px; /* Added padding at bottom */
+  
+  p {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  
+  .login-link {
+    color: #2f6bdb;
+    text-decoration: none;
+    font-weight: 600;
+    
+    &:active {
+      color: #667eea;
+    }
+  }
+}
+
+/* SPECIFIC FIX FOR SIGNUP FORM BOTTOM SPACING */
+.auth-form:has(.login-redirect) {
+  margin-bottom: 60px; /* Extra space for signup form */
+}
+
+/* Additional safety for very long forms */
+.auth-form {
+  position: relative;
+  
+  &::after {
+    content: '';
+    display: block;
+    height: 20px; /* Extra invisible space */
+    width: 100%;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+  .auth-container {
+    padding: 15px;
+    padding-bottom: 40px; /* Adjusted for mobile */
+  }
+  
+  .auth-form {
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+  
+  .auth-form:has(.login-redirect) {
+    margin-bottom: 50px; /* Adjusted for mobile */
+  }
+  
+  .row-inputs {
+    flex-direction: column;
+    gap: 0;
+    
+    .half-width {
+      margin-bottom: 20px;
+    }
+  }
+  
+  .auth-header {
+    .logo-section {
+      .logo-circle {
+        width: 70px;
+        height: 70px;
+        
+        .logo-icon {
+          font-size: 35px;
+        }
+      }
+      
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+  }
+}
+
+/* Safe area support for notched devices */
+@supports(padding: max(0px)) {
+  .auth-container {
+    padding-bottom: max(60px, env(safe-area-inset-bottom, 60px));
+  }
+  
+  @media (max-width: 576px) {
+    .auth-container {
+      padding-bottom: max(40px, env(safe-area-inset-bottom, 40px));
+    }
+  }
+}
+
+/* Custom Toast Styles */
+.custom-toast {
+  --border-radius: 12px;
+  
+  &.toast-success {
+    --background: #2dd36f;
+  }
+  
+  &.toast-danger {
+    --background: #eb445a;
+  }
+  
+  &.toast-warning {
+    --background: #ffc409;
+  }
+}

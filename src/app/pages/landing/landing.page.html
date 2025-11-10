@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true" class="landing-background">
+  <div class="background-overlay"></div>
+  <div class="landing-container">
+    
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="app-logo">
+        <ion-icon name="fitness" class="logo-icon"></ion-icon>
+      </div>
+      <h1 class="hero-title">Smart BMI Tracker</h1>
+      <p class="hero-subtitle">Track Your Health Journey with Precision</p>
+      
+      <!-- Feature Lines -->
+      <div class="feature-lines">
+        <div class="feature-line">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Accurate BMI Calculations</span>
+        </div>
+        <div class="feature-line">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Personalized Health Insights</span>
+        </div>
+        <div class="feature-line">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Progress Tracking & Reports</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <ion-button expand="block" size="large" routerLink="/about" class="know-more-btn" id="startNowBtn">
+        Start Now
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+        
+        <!-- Wave elements -->
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

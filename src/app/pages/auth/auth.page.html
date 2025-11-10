@@ -1,0 +1,239 @@
+<ion-content [fullscreen]="true" class="auth-background">
+  <div class="auth-container">
+    <!-- Header Section -->
+    <div class="auth-header">
+      <ion-button fill="clear" (click)="goBack()" class="back-btn">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+      <div class="logo-section">
+        <div class="logo-circle">
+          <ion-icon name="fitness" class="logo-icon"></ion-icon>
+        </div>
+        <h1>Smart BMI Tracker</h1>
+        <p>Track your health journey with precision</p>
+      </div>
+    </div>
+
+    <!-- Segment Control -->
+    <ion-segment [value]="segmentValue" (ionChange)="segmentValue = $event.detail.value?.toString() || 'login'" class="auth-segment">
+      <ion-segment-button value="login">
+        <ion-label>Login</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="signup">
+        <ion-label>Create Account</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" *ngIf="segmentValue === 'login'" class="auth-form">
+      <ion-list lines="none" class="form-list">
+        <ion-item class="form-item" [class.invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-input 
+            type="email" 
+            placeholder="Enter your email" 
+            formControlName="email"
+            class="custom-input"
+            (ionBlur)="markFieldAsTouched(loginForm, 'email')">
+          </ion-input>
+        </ion-item>
+        <div class="validation-error" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          <ion-icon name="warning-outline"></ion-icon>
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+        </div>
+
+        <ion-item class="form-item" [class.invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-input 
+            type="password" 
+            placeholder="Enter your password" 
+            formControlName="password"
+            class="custom-input"
+            (ionBlur)="markFieldAsTouched(loginForm, 'password')">
+          </ion-input>
+        </ion-item>
+        <div class="validation-error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <ion-icon name="warning-outline"></ion-icon>
+          <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+          <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+        </div>
+      </ion-list>
+
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        size="large" 
+        class="submit-btn"
+        [disabled]="!loginForm.valid">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Sign In
+      </ion-button>
+
+      <div class="auth-footer">
+        <a (click)="forgotPassword()" class="forgot-link">
+          <ion-icon name="key-outline"></ion-icon>
+          Forgot Password?
+        </a>
+      </div>
+    </form>
+
+    <!-- Signup Form -->
+    <form [formGroup]="signupForm" (ngSubmit)="onSignUp()" *ngIf="segmentValue === 'signup'" class="auth-form">
+      <ion-list lines="none" class="form-list">
+        <ion-item class="form-item" [class.invalid]="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+          <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-input 
+            type="text" 
+            placeholder="Full Name" 
+            formControlName="name"
+            class="custom-input"
+            (ionBlur)="markFieldAsTouched(signupForm, 'name')">
+          </ion-input>
+        </ion-item>
+        <div class="validation-error" *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+          <ion-icon name="warning-outline"></ion-icon>
+          <span>Full name is required</span>
+        </div>
+
+        <ion-item class="form-item" [class.invalid]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+          <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-input 
+            type="email" 
+            placeholder="Email Address" 
+            formControlName="email"
+            class="custom-input"
+            (ionBlur)="markFieldAsTouched(signupForm, 'email')">
+          </ion-input>
+        </ion-item>
+        <div class="validation-error" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+          <ion-icon name="warning-outline"></ion-icon>
+          <span *ngIf="signupForm.get('email')?.errors?.['required']">Email is required</span>
+          <span *ngIf="signupForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+        </div>
+
+        <ion-item class="form-item" [class.invalid]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+          <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-input 
+            type="password" 
+            placeholder="Create Password" 
+            formControlName="password"
+            class="custom-input"
+            (ionBlur)="markFieldAsTouched(signupForm, 'password')">
+          </ion-input>
+        </ion-item>
+        <div class="validation-error" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+          <ion-icon name="warning-outline"></ion-icon>
+          <span *ngIf="signupForm.get('password')?.errors?.['required']">Password is required</span>
+          <span *ngIf="signupForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+        </div>
+
+        <div class="row-inputs">
+          <div class="half-width">
+            <ion-item class="form-item" [class.invalid]="signupForm.get('height')?.invalid && signupForm.get('height')?.touched">
+              <ion-icon name="resize-outline" slot="start" class="input-icon"></ion-icon>
+              <ion-input 
+                type="number" 
+                placeholder="Height (cm)" 
+                formControlName="height"
+                class="custom-input"
+                (ionBlur)="markFieldAsTouched(signupForm, 'height')">
+              </ion-input>
+            </ion-item>
+            <div class="validation-error" *ngIf="signupForm.get('height')?.invalid && signupForm.get('height')?.touched">
+              <ion-icon name="warning-outline"></ion-icon>
+              <span *ngIf="signupForm.get('height')?.errors?.['required']">Height is required</span>
+              <span *ngIf="signupForm.get('height')?.errors?.['min'] || signupForm.get('height')?.errors?.['max']">Height must be between 100-250 cm</span>
+            </div>
+          </div>
+
+          <div class="half-width">
+            <ion-item class="form-item" [class.invalid]="signupForm.get('weight')?.invalid && signupForm.get('weight')?.touched">
+              <ion-icon name="speedometer-outline" slot="start" class="input-icon"></ion-icon>
+              <ion-input 
+                type="number" 
+                placeholder="Weight (kg)" 
+                formControlName="weight"
+                class="custom-input"
+                (ionBlur)="markFieldAsTouched(signupForm, 'weight')">
+              </ion-input>
+            </ion-item>
+            <div class="validation-error" *ngIf="signupForm.get('weight')?.invalid && signupForm.get('weight')?.touched">
+              <ion-icon name="warning-outline"></ion-icon>
+              <span *ngIf="signupForm.get('weight')?.errors?.['required']">Weight is required</span>
+              <span *ngIf="signupForm.get('weight')?.errors?.['min'] || signupForm.get('weight')?.errors?.['max']">Weight must be between 30-300 kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-inputs">
+          <div class="half-width">
+            <ion-item class="form-item" [class.invalid]="signupForm.get('age')?.invalid && signupForm.get('age')?.touched">
+              <ion-icon name="calendar-outline" slot="start" class="input-icon"></ion-icon>
+              <ion-input 
+                type="number" 
+                placeholder="Age" 
+                formControlName="age"
+                class="custom-input"
+                (ionBlur)="markFieldAsTouched(signupForm, 'age')">
+              </ion-input>
+            </ion-item>
+            <div class="validation-error" *ngIf="signupForm.get('age')?.invalid && signupForm.get('age')?.touched">
+              <ion-icon name="warning-outline"></ion-icon>
+              <span *ngIf="signupForm.get('age')?.errors?.['required']">Age is required</span>
+              <span *ngIf="signupForm.get('age')?.errors?.['min'] || signupForm.get('age')?.errors?.['max']">Age must be between 1-120</span>
+            </div>
+          </div>
+
+          <div class="half-width">
+            <ion-item class="form-item" [class.invalid]="signupForm.get('gender')?.invalid && signupForm.get('gender')?.touched">
+              <ion-icon name="male-female-outline" slot="start" class="input-icon"></ion-icon>
+              <ion-select placeholder="Gender" formControlName="gender" class="custom-input" (ionBlur)="markFieldAsTouched(signupForm, 'gender')">
+                <ion-select-option value="male">Male</ion-select-option>
+                <ion-select-option value="female">Female</ion-select-option>
+                <ion-select-option value="other">Other</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <div class="validation-error" *ngIf="signupForm.get('gender')?.invalid && signupForm.get('gender')?.touched">
+              <ion-icon name="warning-outline"></ion-icon>
+              <span>Please select your gender</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions Checkbox -->
+        <div class="terms-section">
+          <ion-item lines="none" class="terms-item" [class.invalid]="showTermsError">
+            <ion-checkbox slot="start" [(ngModel)]="acceptTerms" [ngModelOptions]="{standalone: true}" (ionChange)="onTermsChange()"></ion-checkbox>
+            <ion-label class="terms-label">
+              I agree to the 
+              <a (click)="openTerms()" class="terms-link">Terms and Conditions</a> 
+              and 
+              <a (click)="openPrivacy()" class="terms-link">Privacy Policy</a>
+            </ion-label>
+          </ion-item>
+          <div class="validation-error" *ngIf="showTermsError">
+            <ion-icon name="warning-outline"></ion-icon>
+            <span>You must accept the Terms and Conditions to continue</span>
+          </div>
+        </div>
+      </ion-list>
+
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        size="large" 
+        class="submit-btn"
+        [disabled]="!signupForm.valid">
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        Create Account
+      </ion-button>
+
+      <div class="login-redirect">
+        <p>Already have an account? 
+          <a (click)="switchToLogin()" class="login-link">Login here</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</ion-content>

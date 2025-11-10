@@ -24,14 +24,106 @@
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
+:root {
+  --ion-color-primary: #667eea;
+  --ion-color-primary-rgb: 102, 126, 234;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #5a6fce;
+  --ion-color-primary-tint: #758bec;
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+  --ion-color-secondary: #764ba2;
+  --ion-color-secondary-rgb: 118, 75, 162;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #68428f;
+  --ion-color-secondary-tint: #845dab;
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+  --ion-color-success: #10dc60;
+  --ion-color-warning: #ffce00;
+  --ion-color-danger: #f04141;
+  --ion-color-dark: #222428;
+  --ion-color-medium: #92949c;
+  --ion-color-light: #f4f5f8;
+}
+
+/* Professional Typography */
+ion-title {
+  font-weight: 600;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Smooth Transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Professional Card Shadows */
+ion-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 16px !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ion-color-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ion-color-primary-shade);
+}
+// Custom Toast Styling - White background with black text
+.custom-toast {
+  --background: white;
+  --color: black;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  bottom: 80px !important;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  
+  &::part(button) {
+    color: black;
+    font-weight: 600;
+  }
+  
+  &::part(message) {
+    font-weight: 500;
+    font-size: 14px;
+  }
+  
+  &::part(container) {
+    background: white;
+    border-radius: 12px;
+  }
+}
+// Optional: Add icon styles if you want icons with the toasts
+.toast-icon {
+  font-size: 20px;
+  margin-right: 8px;
+  
+  &.success {
+    color: #4CAF50;
+  }
+  
+  &.danger {
+    color: #f44336;
+  }
+  
+  &.warning {
+    color: #ff9800;
+  }
+}

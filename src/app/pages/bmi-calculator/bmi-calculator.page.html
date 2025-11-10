@@ -1,0 +1,143 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>BMI Calculator</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showBMIGuide()">
+        <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="calculator-background">
+  <div class="calculator-container">
+    
+    <!-- Calculator Card -->
+    <ion-card class="calculator-card">
+      <ion-card-header>
+        <ion-card-title>Calculate Your BMI</ion-card-title>
+        <ion-card-subtitle>
+          Body Mass Index (BMI) is a measure of body fat based on height and weight
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="bmiForm" (ngSubmit)="calculateBMI()" class="calculator-form">
+          
+          <!-- Height Input -->
+          <div class="input-group">
+            <ion-item class="input-item">
+              <ion-icon name="resize-outline" slot="start" color="primary"></ion-icon>
+              <ion-label position="stacked">Height (cm)</ion-label>
+              <ion-input 
+                type="number" 
+                formControlName="height" 
+                placeholder="Enter your height"
+                class="custom-input">
+              </ion-input>
+            </ion-item>
+            <div class="input-hint" *ngIf="bmiForm.get('height')?.valid">
+              {{ bmiForm.value.height / 100 | number:'1.2-2' }} meters
+            </div>
+          </div>
+
+          <!-- Weight Input -->
+          <div class="input-group">
+            <ion-item class="input-item">
+              <ion-icon name="speedometer-outline" slot="start" color="primary"></ion-icon>
+              <ion-label position="stacked">Weight (kg)</ion-label>
+              <ion-input 
+                type="number" 
+                formControlName="weight" 
+                placeholder="Enter your weight"
+                class="custom-input">
+              </ion-input>
+            </ion-item>
+            <div class="input-hint" *ngIf="bmiForm.get('weight')?.valid">
+              {{ (bmiForm.value.weight * 2.20462).toFixed(1) }} pounds
+            </div>
+          </div>
+
+          <!-- Calculate Button -->
+          <ion-button 
+            type="submit" 
+            expand="block" 
+            size="large" 
+            class="calculate-btn"
+            [disabled]="!bmiForm.valid || isLoading()">
+            <ion-spinner *ngIf="isLoading()" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading()">Calculate BMI</span>
+          </ion-button>
+
+        </form>
+
+        <!-- BMI Result -->
+        <div class="result-section" *ngIf="showResult() && bmiResult()">
+          <div class="result-card" [class]="bmiResult()?.color">
+            <div class="result-header">
+              <h3>Your BMI Result</h3>
+              <ion-badge [color]="bmiResult()?.color" class="category-badge">
+                {{ bmiResult()?.category }}
+              </ion-badge>
+            </div>
+            
+            <div class="bmi-value-display">
+              <!-- UPDATED: Use animated BMI value -->
+              <div class="bmi-number">
+                {{ (animatedBMI() !== null ? animatedBMI() : bmiResult()?.bmi) | number:'1.1-1' }}
+              </div>
+              <div class="bmi-label">Body Mass Index</div>
+            </div>
+
+            <div class="health-info">
+              <div class="info-item">
+                <ion-icon name="heart-outline"></ion-icon>
+                <span>Health Risk: {{ bmiResult()?.healthRisk }}</span>
+              </div>
+              <div class="recommendation">
+                <ion-icon name="bulb-outline"></ion-icon>
+                <p>{{ bmiResult()?.recommendation }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <ion-button expand="block" fill="outline" (click)="resetCalculator()">
+              <ion-icon slot="start" name="refresh-outline"></ion-icon>
+              Calculate Again
+            </ion-button>
+            <ion-button expand="block" (click)="navigateToRecommendations()">
+              <ion-icon slot="start" name="medkit-outline"></ion-icon>
+              Get Health Tips
+            </ion-button>
+          </div>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- BMI Categories Reference -->
+    <ion-card class="reference-card">
+      <ion-card-header>
+        <ion-card-title>BMI Categories</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="categories-list">
+          <div *ngFor="let category of bmiCategories" class="category-item" [class]="category.color">
+            <div class="category-icon">
+              <ion-icon [name]="category.icon"></ion-icon>
+            </div>
+            <div class="category-info">
+              <strong>{{ category.range }}</strong>
+              <span>{{ category.category }}</span>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

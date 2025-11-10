@@ -1,0 +1,154 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Health Recommendations</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="recommendations-background">
+  <div class="recommendations-container">
+    
+    <!-- Personal Recommendation -->
+    <ion-card class="personal-recommendation" *ngIf="currentBMI()">
+      <ion-card-header>
+        <ion-card-title>Your Personalized Health Plan</ion-card-title>
+        <ion-card-subtitle>
+          Based on your current BMI of <strong>{{ currentBMI()?.bmi | number:'1.1-1' }}</strong>
+          ({{ currentBMI()?.category }})
+        </ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <!-- Category Filter -->
+    <ion-segment [value]="selectedCategory()" (ionChange)="onCategoryChange($event)" class="category-filter">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Underweight">
+        <ion-label>Underweight</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Normal weight">
+        <ion-label>Normal</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Overweight">
+        <ion-label>Overweight</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Obesity">
+        <ion-label>Obesity</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Recommendations List -->
+    <div class="recommendations-list">
+      <ng-container *ngFor="let recommendation of getFilteredRecommendations()">
+        <ion-card class="recommendation-card" [class]="recommendation.color">
+          <div class="card-header" [class]="recommendation.color">
+            <div class="header-icon">
+              <ion-icon [name]="recommendation.icon"></ion-icon>
+            </div>
+            <div class="header-content">
+              <h3>{{ recommendation.title }}</h3>
+              <p>{{ recommendation.description }}</p>
+            </div>
+          </div>
+
+          <ion-card-content>
+            <!-- Health Tips -->
+            <div class="section">
+              <div class="section-header">
+                <ion-icon name="bulb-outline"></ion-icon>
+                <h4>Health Tips</h4>
+              </div>
+              <div class="tips-list">
+                <div *ngFor="let tip of recommendation.tips" class="tip-item">
+                  <ion-icon name="checkmark-circle" class="tip-icon"></ion-icon>
+                  <span>{{ tip }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recommended Exercises -->
+            <div class="section">
+              <div class="section-header">
+                <ion-icon name="barbell-outline"></ion-icon>
+                <h4>Recommended Exercises</h4>
+              </div>
+              <div class="exercises-grid">
+                <ion-chip *ngFor="let exercise of recommendation.exercises" class="exercise-chip">
+                  <ion-icon name="fitness-outline"></ion-icon>
+                  <ion-label>{{ exercise }}</ion-label>
+                </ion-chip>
+              </div>
+            </div>
+
+            <!-- Food Recommendations -->
+            <div class="section">
+              <div class="section-header">
+                <ion-icon name="restaurant-outline"></ion-icon>
+                <h4>Food Recommendations</h4>
+              </div>
+              <div class="foods-grid">
+                <ion-chip *ngFor="let food of recommendation.foods" class="food-chip">
+                  <ion-icon name="nutrition-outline"></ion-icon>
+                  <ion-label>{{ food }}</ion-label>
+                </ion-chip>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ng-container>
+    </div>
+
+    <!-- General Health Tips -->
+    <ion-card class="general-tips-card">
+      <ion-card-header>
+        <ion-card-title>General Health & Wellness Tips</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="general-tips">
+          <div class="general-tip">
+            <ion-icon name="water-outline" color="primary"></ion-icon>
+            <div class="tip-content">
+              <strong>Stay Hydrated</strong>
+              <p>Drink at least 8 glasses of water daily to support metabolism and overall health.</p>
+            </div>
+          </div>
+          
+          <div class="general-tip">
+            <ion-icon name="moon-outline" color="primary"></ion-icon>
+            <div class="tip-content">
+              <strong>Quality Sleep</strong>
+              <p>Aim for 7-9 hours of quality sleep each night for optimal health and recovery.</p>
+            </div>
+          </div>
+          
+          <div class="general-tip">
+            <ion-icon name="heart-outline" color="primary"></ion-icon>
+            <div class="tip-content">
+              <strong>Regular Check-ups</strong>
+              <p>Schedule regular health check-ups to monitor your progress and catch issues early.</p>
+            </div>
+          </div>
+          
+          <div class="general-tip">
+            <ion-icon name="happy-outline" color="primary"></ion-icon>
+            <div class="tip-content">
+              <strong>Stress Management</strong>
+              <p>Practice stress-reduction techniques like meditation, yoga, or deep breathing.</p>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading()">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading your health recommendations...</p>
+    </div>
+
+  </div>
+</ion-content>

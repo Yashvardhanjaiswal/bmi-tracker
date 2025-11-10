@@ -1,0 +1,346 @@
+.landing-background {
+  --background: transparent;
+  position: relative;
+  overflow: hidden;
+
+  // Background image with overlay
+  // Use a production-safe assets path and avoid negative z-index for pseudo elements
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Production-friendly path: assets are served from /assets/... in the built app */
+    background-image: url('/assets/img/landingimg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Fallback color if image fails to load */
+    background-color: rgba(102, 126, 234, 0.6);
+    z-index: 0; /* keep non-negative to avoid clipping behind the WebView */
+    pointer-events: none;
+  }
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.85) 0%, 
+    rgba(118, 75, 162, 0.85) 100%);
+  z-index: 1; /* place above the background image but below content */
+}
+
+.landing-container {
+  padding: 40px 24px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2; /* above pseudo backgrounds so content is visible */
+}
+
+.hero-section {
+  text-align: center;
+  margin-top: 20px;
+  width: 100%;
+  
+  .app-logo {
+    margin-bottom: 30px;
+  }
+  
+  .hero-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 15px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 30px 0;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+}
+
+.feature-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+  margin: 0 auto;
+  
+  .feature-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    ion-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    span {
+      font-size: 0.95rem;
+      color: white;
+      font-weight: 500;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+.cta-section {
+  width: 100%;
+  margin-bottom: 40px;
+  
+  .know-more-btn {
+    --background: white;
+    --color: #667eea;
+    --border-radius: 16px;
+    --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    height: 56px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-transform: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    
+    ion-icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+    
+    // Wave animation elements
+    .wave {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .wave-1 {
+      background: rgba(102, 126, 234, 0.4);
+      border: 2px solid rgba(102, 126, 234, 0.6);
+    }
+    
+    .wave-2 {
+      background: rgba(118, 75, 162, 0.3);
+      border: 2px solid rgba(118, 75, 162, 0.5);
+    }
+    
+    .wave-3 {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+    
+    // Hover effects
+    &:hover {
+      --box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+      
+      ion-icon {
+        transform: translateX(4px);
+      }
+      
+      // Trigger wave animation on hover
+      .wave-1 {
+        animation: wavePulse 1.5s ease-out infinite;
+      }
+      
+      .wave-2 {
+        animation: wavePulse 1.5s ease-out 0.5s infinite;
+      }
+      
+      .wave-3 {
+        animation: wavePulse 1.5s ease-out 1s infinite;
+      }
+    }
+    
+    // Active state
+    &:active {
+      transform: translateY(0);
+      --background: #000;
+      --color: white;
+      --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.2s ease;
+      
+      ion-icon {
+        transform: scale(1.2) translateX(4px);
+        color: white;
+      }
+    }
+  }
+}
+
+// Wave pulse animation
+@keyframes wavePulse {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+// Continuous subtle pulse when not hovering
+.know-more-btn:not(:hover) {
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+}
+
+// Tablet styles
+@media (min-width: 768px) and (max-height: 1000px) {
+  .landing-container {
+    padding: 60px 40px;
+    max-width: 600px;
+  }
+  
+  .hero-section {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.2rem;
+    }
+  }
+  
+  .feature-lines {
+    max-width: 350px;
+    
+    .feature-line {
+      padding: 14px 18px;
+      
+      span {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Mobile landscape
+@media (max-height: 700px) and (orientation: landscape) {
+  .landing-container {
+    padding: 20px 24px;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .hero-section {
+    margin-top: 0;
+    
+    .app-logo {
+      margin-bottom: 20px;
+    }
+    
+    .hero-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    
+    .hero-subtitle {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+  }
+  
+  .feature-lines {
+    gap: 8px;
+    
+    .feature-line {
+      padding: 10px 12px;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+      
+      span {
+        font-size: 0.85rem;
+      }
+    }
+  }
+  
+  .cta-section {
+    margin-bottom: 20px;
+    
+    .know-more-btn {
+      height: 48px;
+      font-size: 1rem;
+    }
+  }
+}
+
+// Very small mobile devices
+@media (max-height: 600px) {
+  .landing-container {
+    padding: 15px 20px;
+  }
+  
+  .hero-section {
+    .app-logo {
+      margin-bottom: 15px;
+    }
+    
+    .hero-title {
+      font-size: 1.6rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+  }
+  
+  .feature-lines {
+    gap: 6px;
+    
+    .feature-line {
+      padding: 8px 10px;
+      
+      span {
+        font-size: 0.8rem;
+      }
+    }
+  }
+}

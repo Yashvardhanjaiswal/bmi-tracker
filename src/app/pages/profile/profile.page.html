@@ -1,0 +1,254 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="isEditing() ? cancelEdit() : isEditing.set(true)" [color]="isEditing() ? 'medium' : 'primary'">
+        <ion-icon slot="icon-only" [name]="isEditing() ? 'close' : 'create'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-background">
+  <div class="profile-container">
+    
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="avatar-section">
+        <div class="avatar-container">
+          <img 
+            [src]="profileImage() || 'assets/images/default-avatar.png'" 
+            alt="Profile picture" 
+            class="profile-avatar"
+            (click)="changeProfileImage()">
+          <div class="avatar-overlay" (click)="changeProfileImage()">
+            <ion-icon name="camera"></ion-icon>
+          </div>
+        </div>
+        <h2 class="profile-name">{{ user()?.name || 'User' }}</h2>
+        <p class="profile-email">{{ user()?.email || 'user@example.com' }}</p>
+      </div>
+
+      <!-- BMI Status -->
+      <div class="bmi-status" *ngIf="getBMIStatus() && !isEditing()">
+        <div class="bmi-badge" [class]="getBMIStatus()?.color">
+          <strong>{{ getBMIStatus()?.bmi }}</strong>
+          <span>{{ getBMIStatus()?.category }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Form -->
+    <ion-card class="profile-form-card">
+      <ion-card-content>
+        <form [formGroup]="profileForm" *ngIf="!isLoading()">
+          
+          <!-- Personal Information -->
+          <div class="form-section">
+            <h3 class="section-title">Personal Information</h3>
+            
+            <ion-item class="form-item" [class.disabled]="!isEditing()">
+              <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+              <ion-label position="stacked">Full Name</ion-label>
+              <ion-input 
+                type="text" 
+                formControlName="name"
+                [readonly]="!isEditing()"
+                class="custom-input">
+              </ion-input>
+            </ion-item>
+
+            <ion-item class="form-item" [class.disabled]="true">
+              <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+              <ion-label position="stacked">Email Address</ion-label>
+              <ion-input 
+                type="email" 
+                formControlName="email"
+                readonly
+                class="custom-input">
+              </ion-input>
+            </ion-item>
+
+            <div class="row-inputs">
+              <ion-item class="form-item half-width" [class.disabled]="!isEditing()">
+                <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Age</ion-label>
+                <ion-input 
+                  type="number" 
+                  formControlName="age"
+                  [readonly]="!isEditing()"
+                  class="custom-input">
+                </ion-input>
+              </ion-item>
+
+              <ion-item class="form-item half-width" [class.disabled]="!isEditing()">
+                <ion-icon name="male-female-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Gender</ion-label>
+                <ion-select 
+                  formControlName="gender"
+                  [disabled]="!isEditing()"
+                  class="custom-input">
+                  <ion-select-option value="male">Male</ion-select-option>
+                  <ion-select-option value="female">Female</ion-select-option>
+                  <ion-select-option value="other">Other</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </div>
+          </div>
+
+          <!-- Health Metrics -->
+          <div class="form-section">
+            <h3 class="section-title">Health Metrics</h3>
+            
+            <div class="row-inputs">
+              <ion-item class="form-item half-width" [class.disabled]="!isEditing()">
+                <ion-icon name="resize-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Height (cm)</ion-label>
+                <ion-input 
+                  type="number" 
+                  formControlName="height"
+                  [readonly]="!isEditing()"
+                  class="custom-input">
+                </ion-input>
+              </ion-item>
+
+              <ion-item class="form-item half-width" [class.disabled]="!isEditing()">
+                <ion-icon name="speedometer-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Weight (kg)</ion-label>
+                <ion-input 
+                  type="number" 
+                  formControlName="weight"
+                  [readonly]="!isEditing()"
+                  class="custom-input">
+                </ion-input>
+              </ion-item>
+            </div>
+
+            <!-- BMI Calculator Preview -->
+            <div class="bmi-preview" *ngIf="getBMIStatus() && !isEditing()">
+              <h4>Current BMI Estimate</h4>
+              <div class="bmi-preview-content">
+                <div class="bmi-value">{{ getBMIStatus()?.bmi }}</div>
+                <div class="bmi-category" [class]="getBMIStatus()?.color">
+                  {{ getBMIStatus()?.category }}
+                </div>
+              </div>
+              <p class="bmi-note">
+                Based on your current height and weight. For accurate BMI calculation, use the calculator.
+              </p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons" *ngIf="isEditing()">
+            <ion-button expand="block" fill="outline" (click)="cancelEdit()">
+              Cancel
+            </ion-button>
+            <ion-button 
+              expand="block" 
+              (click)="updateProfile()"
+              [disabled]="!profileForm.valid">
+              Save Changes
+            </ion-button>
+          </div>
+
+        </form>
+
+        <!-- Loading State -->
+        <div class="loading-state" *ngIf="isLoading()">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Loading your profile...</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Account Actions -->
+    <ion-card class="actions-card" *ngIf="!isEditing()">
+      <ion-card-header>
+        <ion-card-title>Account Actions</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="actions-list">
+          <ion-item button (click)="navigateToProgress()">
+            <ion-icon name="stats-chart-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>View Progress History</ion-label>
+          </ion-item>
+          
+          <ion-item button (click)="navigateToRecommendations()">
+            <ion-icon name="medkit-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Health Recommendations</ion-label>
+          </ion-item>
+          
+          <ion-item button (click)="changeProfileImage()">
+            <ion-icon name="camera-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Change Profile Photo</ion-label>
+          </ion-item>
+          
+          <ion-item button (click)="deleteAccount()" class="danger-item">
+            <ion-icon name="trash-outline" slot="start" color="danger"></ion-icon>
+            <ion-label color="danger">Delete Account</ion-label>
+          </ion-item>
+
+          <ion-item button (click)="logout()" class="logout-item">
+           <ion-icon name="log-out-outline" slot="start" color="primary"></ion-icon>
+           <ion-label>Logout</ion-label>
+         </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- App Information -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>App Information</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="app-info">
+          <div class="info-item">
+            <strong>Version</strong>
+            <span>1.0.0</span>
+          </div>
+          <div class="info-item">
+            <strong>Last Updated</strong>
+            <span>{{ user()?.updatedAt | date:'mediumDate' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Member Since</strong>
+            <span>{{ user()?.createdAt | date:'mediumDate' }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<!-- NEW: Camera Preview Section -->
+<div class="camera-preview-overlay" *ngIf="showCameraPreview()">
+  <div class="camera-container">
+    <div class="camera-header">
+      <h3>Take Profile Photo</h3>
+      <ion-button fill="clear" (click)="cancelCamera()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <div class="camera-preview">
+      <video #videoElement class="camera-video" autoplay playsinline></video>
+    </div>
+    
+    <div class="camera-controls">
+      <ion-button class="capture-btn" (click)="captureDesktopPhoto()">
+        <ion-icon name="camera" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <div class="camera-hint">
+      <p>Position your face in the frame and click the camera button</p>
+    </div>
+  </div>
+</div>

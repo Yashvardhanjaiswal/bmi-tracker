@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true" class="about-background">
+  <div class="about-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <ion-button fill="clear" routerLink="/landing" routerDirection="back" class="custom-back-button">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+      <h1>About Us</h1>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content-section">
+      <div class="mission-card">
+        <ion-icon name="heart-outline" class="mission-icon"></ion-icon>
+        <h2>Our Mission</h2>
+        <p>To empower individuals with simple, accurate tools for monitoring their health and making informed wellness decisions.</p>
+      </div>
+
+      <div class="key-points">
+        <div class="point-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Medical-grade BMI accuracy</span>
+        </div>
+        <div class="point-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>User-friendly interface</span>
+        </div>
+        <div class="point-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Complete privacy & security</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <ion-button expand="block" size="large" routerLink="/auth" class="get-started-btn">
+        Get Started
+        <ion-icon slot="end" name="rocket"></ion-icon>
+        
+        <!-- Wave elements for animation -->
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+      </ion-button>
+      
+      <div class="legal-links">
+        <a routerLink="/terms">Terms</a>
+        <span>•</span>
+        <a routerLink="/privacy">Privacy</a>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

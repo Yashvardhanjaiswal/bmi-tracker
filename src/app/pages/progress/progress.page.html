@@ -1,0 +1,181 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Progress Tracking</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="exportData()">
+        <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="progress-background">
+  <div class="progress-container">
+    
+    <!-- Stats Overview -->
+    <div class="stats-overview" *ngIf="bmiRecords().length > 0">
+      <ion-card class="stat-card">
+        <ion-card-content>
+          <div class="stat-item">
+            <div class="stat-value">{{ bmiRecords().length }}</div>
+            <div class="stat-label">Total Records</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card">
+        <ion-card-content>
+          <div class="stat-item">
+            <div class="stat-value">{{ bmiRecords()[0]?.bmi | number:'1.1-1' }}</div>
+            <div class="stat-label">Current BMI</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card" *ngIf="getProgressStats()">
+        <ion-card-content>
+          <div class="stat-item">
+            <div class="stat-value" [class]="getTrendColor(getProgressStats()!.trend)">
+              <ion-icon [name]="getTrendIcon(getProgressStats()!.trend)"></ion-icon>
+              {{ getAbsoluteValue(getProgressStats()!.change) | number:'1.1-1' }}
+            </div>
+            <div class="stat-label">Total Change</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Chart Controls -->
+    <div class="chart-controls" *ngIf="bmiRecords().length > 1">
+      <ion-segment [value]="chartType()" (ionChange)="onChartTypeChange($event)">
+        <ion-segment-button value="line">
+          <ion-label>Line Chart</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="bar">
+          <ion-label>Bar Chart</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <ion-segment [value]="timeRange()" (ionChange)="onTimeRangeChange($event)">
+        <ion-segment-button value="week">
+          <ion-label>Week</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="month">
+          <ion-label>Month</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="all">
+          <ion-label>All Time</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <!-- Chart Container -->
+    <ion-card class="chart-card">
+      <ion-card-header>
+        <ion-card-title>BMI Progress Chart</ion-card-title>
+        <ion-card-subtitle>Track your BMI changes over time</ion-card-subtitle>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="chart-container" *ngIf="bmiRecords().length > 1; else noData">
+          <canvas #bmiChart id="bmiChart"></canvas>
+        </div>
+
+        <ng-template #noData>
+          <div class="no-data" *ngIf="!isLoading()">
+            <ion-icon name="stats-chart-outline" class="no-data-icon"></ion-icon>
+            <h3>No Progress Data</h3>
+            <p>Start tracking your BMI to see your progress over time</p>
+            <ion-button (click)="navigateToBMICalculator()">
+              Calculate BMI
+            </ion-button>
+          </div>
+        </ng-template>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Progress Summary -->
+    <ion-card class="summary-card" *ngIf="getProgressStats()">
+      <ion-card-header>
+        <ion-card-title>Progress Summary</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="progress-summary">
+          <div class="summary-item">
+            <div class="summary-label">Starting BMI</div>
+            <div class="summary-value">{{ getProgressStats()!.initialBMI | number:'1.1-1' }}</div>
+          </div>
+          
+          <div class="summary-item">
+            <div class="summary-label">Current BMI</div>
+            <div class="summary-value">{{ getProgressStats()!.currentBMI | number:'1.1-1' }}</div>
+          </div>
+          
+          <div class="summary-item">
+            <div class="summary-label">Total Change</div>
+            <div class="summary-value" [class]="getTrendColor(getProgressStats()!.trend)">
+              <ion-icon [name]="getTrendIcon(getProgressStats()!.trend)"></ion-icon>
+              {{ getProgressStats()!.change > 0 ? '+' : '' }}{{ getProgressStats()!.change | number:'1.1-1' }}
+            </div>
+          </div>
+          
+          <div class="summary-item">
+            <div class="summary-label">Percentage Change</div>
+            <div class="summary-value" [class]="getTrendColor(getProgressStats()!.trend)">
+              {{ getProgressStats()!.percentageChange > 0 ? '+' : '' }}{{ getProgressStats()!.percentageChange | number:'1.1-1' }}%
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-message" [class]="getTrendColor(getProgressStats()!.trend)">
+          <ion-icon [name]="getTrendIcon(getProgressStats()!.trend)"></ion-icon>
+          <span>
+            Your BMI has been 
+            <strong>{{ getProgressStats()!.trend }}</strong> 
+            by {{ getAbsoluteValue(getProgressStats()!.change) | number:'1.1-1' }} points
+            ({{ getAbsoluteValue(getProgressStats()!.percentageChange) | number:'1.1-1' }}%)
+          </span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Recent Records -->
+    <ion-card class="records-card" *ngIf="bmiRecords().length > 0">
+      <ion-card-header>
+        <ion-card-title>Recent BMI Records</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="records-list">
+          <div *ngFor="let record of bmiRecords().slice(0, 5)" class="record-item">
+            <div class="record-date">
+              {{ record.timestamp | date:'MMM d, yyyy' }}
+            </div>
+            <div class="record-bmi">
+              <strong>{{ record.bmi | number:'1.1-1' }}</strong>
+            </div>
+            <div class="record-category">
+              <ion-badge [color]="record.color">{{ record.category }}</ion-badge>
+            </div>
+          </div>
+        </div>
+
+        <ion-button expand="block" fill="outline" (click)="navigateToBMICalculator()" class="add-record-btn">
+          <ion-icon slot="start" name="add-outline"></ion-icon>
+          Add New BMI Record
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading()">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading your progress data...</p>
+    </div>
+
+  </div>
+</ion-content>

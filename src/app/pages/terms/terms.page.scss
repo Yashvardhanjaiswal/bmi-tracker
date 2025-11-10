@@ -1,0 +1,75 @@
+.terms-container {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  min-height: 100%;
+  
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    margin: 0 0 24px 0;
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ion-color-light);
+  }
+}
+
+.content-section {
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+    margin: 24px 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ion-color-light-shade);
+  }
+  
+  p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ion-color-dark);
+    margin: 0 0 16px 0;
+  }
+  
+  ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+    
+    li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ion-color-dark);
+      margin-bottom: 8px;
+    }
+  }
+}
+
+// Tablet styles
+@media (min-width: 768px) {
+  .terms-container {
+    padding: 24px;
+    
+    h1 {
+      font-size: 2.2rem;
+    }
+    
+    .content-section {
+      h2 {
+        font-size: 1.4rem;
+      }
+      
+      p, ul li {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Desktop styles
+@media (min-width: 1024px) {
+  .terms-container {
+    padding: 32px;
+  }
+}
